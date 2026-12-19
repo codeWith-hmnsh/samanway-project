@@ -1,7 +1,7 @@
 {
- "id": "live-20261209",
+ "id": "live-20261219",
  "kind": "live",
- "init": "2026-12-09T00:00Z",
+ "init": "2026-12-19T00:00Z",
  "status": "ok",
  "models": [
   "ifs",
@@ -65,62 +65,62 @@
   {
    "name": "fetch ifs 00 UTC Day 1-10",
    "status": "ok",
-   "seconds": 25.19
+   "seconds": 43.06
   },
   {
    "name": "fetch aifs 00 UTC Day 1-10",
    "status": "ok",
-   "seconds": 22.58
+   "seconds": 18.72
   },
   {
    "name": "fetch gfs 00 UTC Day 1-10",
    "status": "ok",
-   "seconds": 11.5
+   "seconds": 11.28
   },
   {
    "name": "fetch ifs 12 UTC 2 m temperature (heat wave)",
    "status": "ok",
-   "seconds": 4.55
+   "seconds": 4.91
   },
   {
    "name": "fetch aifs 12 UTC 2 m temperature (heat wave)",
    "status": "ok",
-   "seconds": 6.09
+   "seconds": 4.64
   },
   {
    "name": "fetch gfs 12 UTC 2 m temperature (heat wave)",
    "status": "ok",
-   "seconds": 7.38
+   "seconds": 7.48
   },
   {
-   "name": "verify 27 earlier forecasts against the IFS analysis; update online weights (B4)",
+   "name": "verify 30 earlier forecasts against the IFS analysis; update online weights (B4)",
    "status": "ok",
-   "seconds": 0.25
+   "seconds": 0.19
   },
   {
    "name": "blend (B4) + extreme probabilities",
    "status": "ok",
-   "seconds": 0.12
+   "seconds": 0.08
   },
   {
    "name": "write bundle",
    "status": "ok",
-   "seconds": 80.08
+   "seconds": 92.01
   }
  ],
  "provenance": "measured",
  "notes": [
   "Live run: IFS, AIFS, GFS 00 UTC forecasts, averaged onto the 1.5\u00b0 training grid.",
   "Weights start from learned training skill (IFS <- HRES, AIFS <- GraphCast) and move toward each model's own live record as days are verified (B4, ~20-day memory; each model's mean error against the analysis is removed first, so only its random error shapes the weights). GFS has no training counterpart: it starts from HRES skill with 1.5x the error, so it carries little weight until its own verified days accumulate.",
-  "Verified days behind today's weights (mean over cells and leads): t2m 16.3, wind 16.3, mslp 16.3. Rain has no live truth: training prior only.",
+  "Verified days behind today's weights (mean over cells and leads): t2m 17.8, wind 17.8, mslp 17.8. Rain has no live truth: training prior only.",
   "Live truth is the IFS analysis (step 0), which favours IFS; hindcast scorecards use ERA5 / CHIRPS.",
   "Bias correction: IFS uses the HRES seasonal bias; the other models are not bias-corrected.",
   "Rain weights over the sea are equal (rain truth is land only, so there is no learned skill there).",
   "Extremes: each live model votes at its training counterpart's quantile threshold; calibrated on training years for the IFS/AIFS pair.",
-  "Regime of the init day: Normal (same rules and ERA5 2003-2017 climatology as the hindcasts; live proxies: yesterday's Day-1 blended rain and afternoon temperature, today's IFS analysis pressure; z-scores cmz_rain -0.4, nw_rain -0.5, heat_t2m -0.2, bay_mslp_min +0.1). Weights do not depend on it: regime weights gave no held-out gain.",
-  "Live verification t2m (RMSE \u00b0C, Day 1, 40 day(s) vs IFS analysis): blend 0.88, ifs 0.63, aifs 1.02, gfs 1.88.",
-  "Live verification wind (RMSE m/s, Day 1, 40 day(s) vs IFS analysis): blend 0.51, ifs 0.56, aifs 0.54, gfs 1.02.",
-  "Live verification mslp (RMSE hPa, Day 1, 40 day(s) vs IFS analysis): blend 0.60, ifs 0.75, aifs 0.61, gfs 1.81."
+  "Regime of the init day: Normal (same rules and ERA5 2003-2017 climatology as the hindcasts; live proxies: yesterday's Day-1 blended rain and afternoon temperature, today's IFS analysis pressure; z-scores cmz_rain -0.3, nw_rain -0.4, heat_t2m -2.0, bay_mslp_min +1.6). Weights do not depend on it: regime weights gave no held-out gain.",
+  "Live verification t2m (RMSE \u00b0C, Day 1, 50 day(s) vs IFS analysis): blend 0.89, ifs 0.62, aifs 1.06, gfs 1.85.",
+  "Live verification wind (RMSE m/s, Day 1, 50 day(s) vs IFS analysis): blend 0.50, ifs 0.56, aifs 0.53, gfs 1.00.",
+  "Live verification mslp (RMSE hPa, Day 1, 50 day(s) vs IFS analysis): blend 0.63, ifs 0.79, aifs 0.67, gfs 2.15."
  ],
  "extremes": [
   {
@@ -216,9 +216,9 @@
   "nSeason": {},
   "nRegime": {},
   "nOnline": {
-   "t2m": 16.3,
-   "wind": 16.3,
-   "mslp": 16.3,
+   "t2m": 17.8,
+   "wind": 17.8,
+   "mslp": 17.8,
    "rain": 0.0
   },
   "extremeCalibrated": true,
@@ -231,10 +231,10 @@
   ],
   "regime": "normal",
   "regimeZ": {
-   "cmz_rain": -0.41,
-   "nw_rain": -0.53,
-   "heat_t2m": -0.21,
-   "bay_mslp_min": 0.07
+   "cmz_rain": -0.33,
+   "nw_rain": -0.36,
+   "heat_t2m": -2.0,
+   "bay_mslp_min": 1.59
   },
   "regimeMissing": [],
   "uncalibrated": [
@@ -245,6 +245,6 @@
    "heat": "IMD rule per model on 12 UTC 2 m temperature; probability = temperature weights of the models meeting it (uncalibrated)",
    "heat_severe": "IMD rule per model on 12 UTC 2 m temperature; probability = temperature weights of the models meeting it (uncalibrated)"
   },
-  "created": "2026-12-10T00:20:16+00:00"
+  "created": "2026-12-19T15:10:00+00:00"
  }
 }
